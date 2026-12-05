@@ -10,6 +10,8 @@ export interface Fragrance {
   notes: { top: string[]; heart: string[]; base: string[] }
   /** brand accent used for the card wash and pills */
   color: string
+  /** lighter accent for dark mode */
+  colorDark: string
   image20: string
   image100?: string
   box100?: string
@@ -41,6 +43,7 @@ export const fragrances: Fragrance[] = [
       base: ["Oakmoss", "Musk", "Cedar", "Sandalwood"],
     },
     color: "#1b57c8",
+    colorDark: "#4d86ef",
     image20: "img/coral-20ml.webp",
   },
   {
@@ -57,6 +60,7 @@ export const fragrances: Fragrance[] = [
       base: ["Sandalwood", "Oakmoss", "Vanilla", "Musk"],
     },
     color: "#b3277f",
+    colorDark: "#e260b1",
     image20: "img/fuchsia-20ml.webp",
     image100: "img/fuchsia-100.webp",
     box100: "img/fuchsia-box.webp",
@@ -75,6 +79,7 @@ export const fragrances: Fragrance[] = [
       base: ["Musk", "Sandalwood", "Amber", "Vanilla"],
     },
     color: "#dd7a17",
+    colorDark: "#ee9a45",
     image20: "img/elysian-20ml.webp",
     image100: "img/elysian-100.webp",
     box100: "img/elysian-box.webp",
@@ -93,6 +98,7 @@ export const fragrances: Fragrance[] = [
       base: ["Sandalwood", "Vanilla", "Amber", "Patchouli"],
     },
     color: "#11585c",
+    colorDark: "#4cc4c9",
     image20: "img/aplomb-20ml.webp",
     image100: "img/aplomb-100.webp",
     box100: "img/aplomb-box.webp",
@@ -111,6 +117,7 @@ export const fragrances: Fragrance[] = [
       base: ["Amber", "Patchouli", "Deep Woods"],
     },
     color: "#3a2b1d",
+    colorDark: "#c9a37c",
     image20: "img/awesm-20ml.webp",
     image100: "img/awesm-100.webp",
     box100: "img/awesm-box.webp",
@@ -118,9 +125,9 @@ export const fragrances: Fragrance[] = [
 ]
 
 export const pillars = [
-  { title: "Identity", body: "Rooted in who you are", color: "text-[#2b2a8f]" },
-  { title: "Presence", body: "8+ hours of lasting trail", color: "text-[#1f7a35]" },
-  { title: "Emotion", body: "A memory in every note", color: "text-[#c2410c]" },
+  { title: "Identity", body: "Rooted in who you are", color: "text-[#2b2a8f] dark:text-[#9d9cf0]" },
+  { title: "Presence", body: "8+ hours of lasting trail", color: "text-[#1f7a35] dark:text-[#7fd197]" },
+  { title: "Emotion", body: "A memory in every note", color: "text-[#c2410c] dark:text-[#f29a6b]" },
 ]
 
 export const craft = [
@@ -194,3 +201,6 @@ export const faqs = [
     a: "Reach us on WhatsApp, Instagram or by email at notes@embolden.in. Tell us what you need and we will put it together.",
   },
 ]
+
+/** The fragrance accent that reads well on the current theme. */
+export const accentFor = (f: Fragrance, theme: "light" | "dark") => (theme === "dark" ? f.colorDark : f.color)

@@ -1,18 +1,20 @@
 import { Eyebrow } from "@/components/brand/wordmark"
 import { pillars } from "@/data/brand"
 import BorderGlow from "@/components/BorderGlow"
+import { useTheme } from "@/lib/theme"
 import { Reveal } from "./reveal"
 
 /** Each pillar's glow faces a different corner so the row feels lit, not stamped. */
 const glowAngles = [0, 120, 240]
 
 export function Philosophy() {
+  const { theme } = useTheme()
   return (
-    <section aria-labelledby="philosophy-title" className="relative overflow-hidden bg-ivory py-16 lg:py-24">
+    <section aria-labelledby="philosophy-title" className="relative overflow-hidden bg-paper py-16 lg:py-24">
       <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-14 px-4 text-center sm:px-6">
         <Reveal className="flex flex-col items-center gap-8">
           <Eyebrow>Our philosophy</Eyebrow>
-          <h2 id="philosophy-title" className="font-serif text-4xl leading-[1.2] text-emerald sm:text-5xl">
+          <h2 id="philosophy-title" className="font-serif text-4xl leading-[1.2] text-heading sm:text-5xl">
             To democratise luxury fragrance for every Indian.
           </h2>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -30,7 +32,7 @@ export function Philosophy() {
                 angle={glowAngles[i]}
                 proximity={100}
                 spinDuration={9}
-                backgroundColor="#fbf6e7"
+                backgroundColor={theme === "dark" ? "#1b3a34" : "#fbf6e7"}
                 borderRadius={3}
                 glowRadius={22}
                 glowIntensity={1}

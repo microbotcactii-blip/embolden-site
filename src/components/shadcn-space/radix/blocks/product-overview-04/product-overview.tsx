@@ -46,7 +46,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
     const [isLiked, setIsLiked] = React.useState(false);
 
     return (
-        <section id="spotlight" aria-labelledby="spotlight-title" className="w-full scroll-mt-16 bg-ivory">
+        <section id="spotlight" aria-labelledby="spotlight-title" className="w-full scroll-mt-16 bg-paper">
             <div className="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:px-8 lg:pt-20 lg:pb-10">
                 <div className="grid grid-cols-1 items-start justify-center gap-10 lg:grid-cols-12">
                     {/* Image Gallery */}
@@ -58,13 +58,13 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
                                 title={title}
                                 label={images.main.label}
                                 className="flex flex-1 items-center justify-center overflow-hidden rounded-card p-10"
-                                style={{ background: `radial-gradient(70% 60% at 50% 65%, ${accent}38 0%, ${accent}10 55%, transparent 85%), var(--brand-cream)` }}
+                                style={{ background: `radial-gradient(70% 60% at 50% 65%, ${accent}38 0%, ${accent}10 55%, transparent 85%), var(--card)` }}
                             >
                                 <img src={images.main.src} alt={images.main.alt} className="max-h-full w-auto object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.18)]" />
                             </NotesHover>
                             <div className="flex w-[240px] flex-col gap-4">
                                 {images.details.slice(0, 2).map((img) => (
-                                    <NotesHover key={img.src} notes={notes} accent={accent} title={title} label={img.label} className="flex flex-1 items-center justify-center overflow-hidden rounded-card bg-cream p-4">
+                                    <NotesHover key={img.src} notes={notes} accent={accent} title={title} label={img.label} className="flex flex-1 items-center justify-center overflow-hidden rounded-card bg-sand p-4">
                                         <img src={img.src} alt={img.alt} loading="lazy" className="max-h-full w-auto object-contain" />
                                     </NotesHover>
                                 ))}
@@ -74,7 +74,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
                         {/* Mobile: unified slider */}
                         <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:hidden [scrollbar-width:none]">
                             {[images.main, ...images.details].map((img) => (
-                                <div key={img.src} className="flex aspect-[3/4] w-[78vw] max-w-[340px] shrink-0 rounded-card snap-center items-center justify-center bg-cream p-6">
+                                <div key={img.src} className="flex aspect-[3/4] w-[78vw] max-w-[340px] shrink-0 rounded-card snap-center items-center justify-center bg-sand p-6">
                                     <img src={img.src} alt={img.alt} className="max-h-full w-auto object-contain" />
                                 </div>
                             ))}
@@ -89,7 +89,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
                                     <span className="eyebrow text-muted-foreground">
                                         {brand}
                                     </span>
-                                    <h2 id="spotlight-title" className="text-4xl font-semibold leading-tight tracking-[-0.01em] text-emerald lg:text-5xl">
+                                    <h2 id="spotlight-title" className="text-4xl font-semibold leading-tight tracking-[-0.01em] text-heading lg:text-5xl">
                                         {title}
                                     </h2>
                                     {kicker && <p className="font-serif text-xl text-gold-ink">{kicker}</p>}
@@ -105,7 +105,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
                                         toast.success(isLiked ? "Removed from your wishlist" : "Saved to your wishlist");
                                     }}
                                 >
-                                    <Heart className={cn("size-4 text-emerald transition-colors", isLiked && "fill-[var(--brand-gold)] text-gold-ink")} />
+                                    <Heart className={cn("size-4 text-heading transition-colors", isLiked && "fill-[var(--brand-gold)] text-gold-ink")} />
                                 </Button>
                             </div>
 
@@ -127,7 +127,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
                                                     onClick={() => setSelectedSize(size)}
                                                     className={cn(
                                                         "h-auto min-h-11 flex-col gap-0 rounded-none px-5 py-2 text-sm font-semibold shadow-none",
-                                                        active ? "cursor-default bg-emerald text-cream hover:bg-emerald" : "cursor-pointer border-gold/50 bg-transparent text-emerald hover:bg-gold/10",
+                                                        active ? "cursor-default bg-action text-action-fg hover:bg-action" : "cursor-pointer border-gold/50 bg-transparent text-heading hover:bg-gold/10",
                                                         size.outOfStock && "cursor-not-allowed! opacity-60"
                                                     )}
                                                 >
@@ -144,7 +144,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
                         <Separator className="bg-gold/40" />
 
                         <div className="flex flex-col gap-3">
-                            <Button asChild className="h-13 w-full cursor-pointer rounded-none bg-emerald text-xs font-semibold tracking-[0.04em] text-cream hover:bg-emerald/90">
+                            <Button asChild className="h-13 w-full cursor-pointer rounded-none bg-action text-xs font-semibold tracking-[0.04em] text-action-fg hover:bg-action/90">
                                 <a href={orderHref(selectedSize.name)} target="_blank" rel="noreferrer">
                                     <MessageCircle />
                                     Order {selectedSize.name} on WhatsApp
@@ -159,7 +159,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
                                     <React.Fragment key={item.title}>
                                         <Separator className="bg-border" />
                                         <AccordionItem value={`item-${index}`} className="border-none">
-                                            <AccordionTrigger className="group/trigger py-5 text-base font-semibold text-emerald hover:no-underline **:data-[slot=accordion-trigger-icon]:hidden">
+                                            <AccordionTrigger className="group/trigger py-5 text-base font-semibold text-heading hover:no-underline **:data-[slot=accordion-trigger-icon]:hidden">
                                                 <div className="flex w-full items-center justify-between">
                                                     <span>{item.title}</span>
                                                     <Plus className="size-4 shrink-0 text-gold-ink transition-transform duration-500 ease-in-out group-aria-expanded/trigger:rotate-45" />

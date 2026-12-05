@@ -1,16 +1,16 @@
 import ProductOverview, {
     type ProductOverviewData,
 } from "@/components/shadcn-space/radix/blocks/product-overview-04/product-overview";
-import { fragrances, whatsappLink } from "@/data/brand";
+import { accentFor, fragrances, whatsappLink } from "@/data/brand";
+import { useTheme } from "@/lib/theme";
 
 const elysian = fragrances.find((f) => f.id === "elysian")!;
 
-const productData: ProductOverviewData = {
+const baseData: Omit<ProductOverviewData, "accent"> = {
     brand: "Spotlight · For her",
     title: elysian.name,
     kicker: elysian.tagline,
     description: elysian.story,
-    accent: elysian.color,
     notes: elysian.notes,
     sizes: [
         { name: "20 ml", note: "Available now" },
@@ -36,5 +36,6 @@ const productData: ProductOverviewData = {
 };
 
 export default function ProductOverviewBlock() {
-    return <ProductOverview product={productData} />;
+    const { theme } = useTheme();
+    return <ProductOverview product={{ ...baseData, accent: accentFor(elysian, theme) }} />;
 }

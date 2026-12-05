@@ -50,7 +50,7 @@ export function SectionHeading({
       <h2
         className={cn(
           "max-w-3xl text-3xl leading-[1.15] font-semibold tracking-[-0.01em] sm:text-4xl lg:text-5xl",
-          dark ? "text-cream" : "text-emerald",
+          dark ? "text-cream" : "text-heading",
         )}
       >
         {title}

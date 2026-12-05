@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
-import { MenuIcon, MessageCircle } from "lucide-react"
+import { MenuIcon, MessageCircle, Moon, Sun } from "lucide-react"
+import { useTheme } from "@/lib/theme"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Wordmark } from "@/components/brand/wordmark"
@@ -27,6 +28,7 @@ function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
 export { InstagramIcon }
 
 export function SiteHeader() {
+  const { theme, toggle } = useTheme()
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -39,7 +41,7 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500",
-        scrolled ? "bg-ivory/90 text-emerald shadow-[0_1px_0_var(--border)] backdrop-blur-md" : "bg-transparent text-cream",
+        scrolled ? "bg-paper/90 text-heading shadow-[0_1px_0_var(--border)] backdrop-blur-md" : "bg-transparent text-cream",
       )}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
@@ -59,7 +61,23 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+            className="relative grid size-11 cursor-pointer place-items-center rounded-full transition-colors hover:bg-gold/15 focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none"
+          >
+            <Sun
+              aria-hidden="true"
+              className="absolute size-[18px] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] dark:scale-100 dark:rotate-0 dark:opacity-100 scale-75 -rotate-45 opacity-0"
+            />
+            <Moon
+              aria-hidden="true"
+              className="absolute size-[18px] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] dark:scale-75 dark:rotate-45 dark:opacity-0"
+            />
+          </button>
           <a
             href={contact.instagram}
             target="_blank"
@@ -73,7 +91,7 @@ export function SiteHeader() {
             asChild
             className={cn(
               "hidden h-10 rounded-none px-5 text-sm font-medium sm:inline-flex",
-              scrolled ? "bg-emerald text-cream hover:bg-emerald/90" : "bg-gold text-emerald-deep hover:bg-gold-soft",
+              scrolled ? "bg-action text-action-fg hover:bg-action/90" : "bg-gold text-emerald-deep hover:bg-gold-soft",
             )}
           >
             <a href={whatsappLink("Hi Embolden, I'd like to know more about your fragrances.")} target="_blank" rel="noreferrer">

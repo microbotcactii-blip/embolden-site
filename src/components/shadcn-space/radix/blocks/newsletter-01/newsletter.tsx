@@ -19,7 +19,7 @@ export default function Newsletter() {
     };
 
     return (
-        <section id="connect" aria-labelledby="connect-title" className="scroll-mt-16 bg-ivory">
+        <section id="connect" aria-labelledby="connect-title" className="scroll-mt-16 bg-paper">
             <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
                 <div className="gold-glow relative isolate overflow-hidden rounded-card bg-[radial-gradient(100%_120%_at_50%_0%,#16523d_0%,#0f3b2c_45%,#082319_100%)] px-6 py-14 text-center sm:px-12 lg:py-16">
                     <img src="img/ingredients-wide.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-10 size-full object-cover opacity-[0.07] mix-blend-screen" />
@@ -33,7 +33,7 @@ export default function Newsletter() {
                         </p>
                         <form onSubmit={onSubmit} className="w-full max-w-xl">
                             <label htmlFor="notify-email" className="sr-only">Email address</label>
-                            <InputGroup className="h-14 w-full rounded-none border-gold/40 bg-ivory! ring-0">
+                            <InputGroup className="h-14 w-full rounded-none border-gold/40 bg-paper! ring-0">
                                 <InputGroupInput
                                     id="notify-email"
                                     type="email"
@@ -42,12 +42,12 @@ export default function Newsletter() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="you@example.com"
-                                    className="h-full ps-5 text-base text-emerald-deep placeholder:text-muted-foreground/70"
+                                    className="h-full ps-5 text-base text-foreground placeholder:text-muted-foreground/70"
                                 />
                                 <InputGroupAddon align="inline-end" className="pe-1.5">
                                     <InputGroupButton
                                         type="submit"
-                                        className="h-11 rounded-none bg-emerald px-5 text-[0.7rem] font-semibold tracking-[0.2em] text-cream uppercase hover:bg-emerald/90"
+                                        className="h-11 rounded-none bg-action px-5 text-[0.7rem] font-semibold tracking-[0.2em] text-action-fg uppercase hover:bg-action/90"
                                     >
                                         Notify me <ArrowRight className="size-4" />
                                     </InputGroupButton>

@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils"
 import { Reveal } from "./reveal"
 
 function Mark({ v }: { v: boolean | string }) {
-  if (v === true) return <Check className="mx-auto size-5 text-[#1f7a35]" aria-label="Yes" />
-  if (v === false) return <X className="mx-auto size-5 text-[#b42318]/80" aria-label="No" />
+  if (v === true) return <Check className="mx-auto size-5 text-ok" aria-label="Yes" />
+  if (v === false) return <X className="mx-auto size-5 text-no/80" aria-label="No" />
   return <span className="text-sm">{v}</span>
 }
 
@@ -51,7 +51,7 @@ const ingredientImages: Record<string, string> = {
 
 export function Craft() {
   return (
-    <section id="craft" aria-labelledby="craft-title" className="scroll-mt-16 bg-ivory pt-8 pb-16 lg:pt-10 lg:pb-20">
+    <section id="craft" aria-labelledby="craft-title" className="scroll-mt-16 bg-paper pt-8 pb-16 lg:pt-10 lg:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           align="left"
@@ -67,7 +67,7 @@ export function Craft() {
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {/* 1 — notes timeline */}
           <Reveal className="lg:col-span-2">
-            <article className="rounded-card flex h-full flex-col gap-8 bg-emerald p-7 text-cream sm:p-9">
+            <article className="rounded-card flex h-full flex-col gap-8 bg-tile p-7 text-cream sm:p-9">
               <div className="flex flex-col gap-2">
                 <h3 className="text-xl font-semibold">All three notes open, not just the top.</h3>
                 <p className="max-w-lg text-sm leading-relaxed text-cream/70">
@@ -95,17 +95,17 @@ export function Craft() {
 
           {/* 2 — price scale */}
           <Reveal delay={0.08}>
-            <article className="rounded-card flex h-full flex-col gap-8 bg-cream p-7 sm:p-9">
+            <article className="rounded-card flex h-full flex-col gap-8 bg-sand p-7 sm:p-9">
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-semibold text-emerald">Luxury you can actually reach.</h3>
+                <h3 className="text-xl font-semibold text-heading">Luxury you can actually reach.</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">Imported-house craft, at a fraction of the price.</p>
               </div>
               <ol className="mt-auto flex flex-col gap-4">
                 {prices.map((p) => (
                   <li key={p.label} className="flex flex-col gap-1.5">
                     <div className="flex items-baseline justify-between gap-3 text-sm">
-                      <span className={p.us ? "font-semibold text-emerald" : "text-muted-foreground"}>{p.label}</span>
-                      <span className={p.us ? "font-semibold text-emerald" : "text-muted-foreground"}>{p.range}</span>
+                      <span className={p.us ? "font-semibold text-heading" : "text-muted-foreground"}>{p.label}</span>
+                      <span className={p.us ? "font-semibold text-heading" : "text-muted-foreground"}>{p.range}</span>
                     </div>
                     <div className="h-1.5 w-full bg-border">
                       <div className={p.us ? "h-full bg-gold" : "h-full bg-muted-foreground/30"} style={{ width: p.width }} />
@@ -118,10 +118,10 @@ export function Craft() {
 
           {/* 3 — own concentrate */}
           <Reveal>
-            <article className="rounded-card flex h-full flex-col justify-between gap-10 bg-cream p-7 sm:p-9">
+            <article className="rounded-card flex h-full flex-col justify-between gap-10 bg-sand p-7 sm:p-9">
               <p className="font-serif text-5xl leading-none text-gold-ink">In-house.</p>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-semibold text-emerald">We blend our own parfum concentrate.</h3>
+                <h3 className="text-xl font-semibold text-heading">We blend our own parfum concentrate.</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   One of very few perfume houses in India that does, so every scent is ours from the first drop.
                 </p>
@@ -133,10 +133,10 @@ export function Craft() {
           <Reveal className="lg:col-span-2" delay={0.08}>
             <article className="rounded-card flex h-full flex-col gap-6 border border-border p-7 sm:p-9" style={{ cursor: pipetteCursor }}>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-semibold text-emerald">Rooted in indigenous ingredients.</h3>
+                <h3 className="text-xl font-semibold text-heading">Rooted in indigenous ingredients.</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">Every note in the collection, composed with a modern hand.</p>
               </div>
-              <p className="mt-auto font-serif text-2xl leading-relaxed text-emerald/35 sm:text-3xl">
+              <p className="mt-auto font-serif text-2xl leading-relaxed text-heading/35 sm:text-3xl">
                 {ingredients.map((name, i) => {
                   const img = ingredientImages[name]
                   return (
@@ -144,7 +144,7 @@ export function Craft() {
                       <span
                         className={cn(
                           "group/ing relative inline-block transition-colors duration-200",
-                          featured.has(name) ? "text-gold-ink" : img && "hover:text-emerald",
+                          featured.has(name) ? "text-gold-ink" : img && "hover:text-heading",
                         )}
                       >
                         {name}
@@ -172,9 +172,9 @@ export function Craft() {
         <Reveal className="mt-16">
           <div className="flex flex-col gap-3 pb-8 text-center">
             <p className="eyebrow text-muted-foreground">How we compare</p>
-            <p className="text-2xl font-semibold text-emerald sm:text-3xl">The only Indian house that does all of it.</p>
+            <p className="text-2xl font-semibold text-heading sm:text-3xl">The only Indian house that does all of it.</p>
           </div>
-          <div className="overflow-x-auto rounded-card border border-border bg-cream">
+          <div className="overflow-x-auto rounded-card border border-border bg-sand">
             <Table className="min-w-[640px]">
               <caption className="sr-only">Embolden compared with mass-market and imported luxury fragrance</caption>
               <TableHeader>
@@ -185,7 +185,7 @@ export function Craft() {
                       key={c}
                       className={cn(
                         "h-16 text-center text-xs font-semibold tracking-[0.14em] uppercase",
-                        c === "Embolden" ? "bg-gold/20 text-emerald" : "text-muted-foreground",
+                        c === "Embolden" ? "bg-gold/20 text-heading" : "text-muted-foreground",
                       )}
                     >
                       {c === "Embolden" ? <Wordmark className="text-sm" /> : c}
@@ -198,7 +198,7 @@ export function Craft() {
                   <TableRow key={r.label} className="border-border hover:bg-gold/5">
                     <TableCell className="px-6 py-4 font-medium text-foreground">{r.label}</TableCell>
                     {r.values.map((v, i) => (
-                      <TableCell key={i} className={cn("py-4 text-center", i === 1 && "bg-gold/15 font-semibold text-emerald")}>
+                      <TableCell key={i} className={cn("py-4 text-center", i === 1 && "bg-gold/15 font-semibold text-heading")}>
                         <Mark v={v} />
                       </TableCell>
                     ))}

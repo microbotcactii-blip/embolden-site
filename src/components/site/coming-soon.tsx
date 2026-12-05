@@ -2,6 +2,7 @@ import { Droplets, Plane, ShieldCheck, Sparkles, Timer, Wind } from "lucide-reac
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { SectionHeading } from "@/components/brand/wordmark"
 import { fragrances } from "@/data/brand"
+import { useTheme } from "@/lib/theme"
 import { Reveal } from "./reveal"
 
 const gelBenefits = [
@@ -19,6 +20,7 @@ const ultra = [
 ]
 
 export function ComingSoon() {
+  const { theme } = useTheme()
   const range100 = fragrances.filter((f) => f.box100)
   return (
     <section id="coming-soon" aria-labelledby="soon-title" className="relative scroll-mt-16 overflow-hidden bg-emerald-deep py-24 text-cream lg:py-32">
@@ -49,7 +51,10 @@ export function ComingSoon() {
                 <figure
                   className="group relative aspect-[4/5] overflow-hidden rounded-card"
                   style={{
-                    background: `linear-gradient(180deg, color-mix(in oklab, ${f.color} 45%, #120c07) 0%, color-mix(in oklab, ${f.color} 60%, #2a1d12) 38%, color-mix(in oklab, ${f.color} 28%, #f1e4cf) 100%)`,
+                    background:
+                      theme === "dark"
+                        ? `linear-gradient(180deg, color-mix(in oklab, ${f.color} 40%, #07120f) 0%, color-mix(in oklab, ${f.color} 55%, #10251f) 40%, color-mix(in oklab, ${f.color} 35%, #2d5a53) 100%)`
+                        : `linear-gradient(180deg, color-mix(in oklab, ${f.color} 45%, #120c07) 0%, color-mix(in oklab, ${f.color} 60%, #2a1d12) 38%, color-mix(in oklab, ${f.color} 28%, #f1e4cf) 100%)`,
                   }}
                 >
                   <figcaption className="absolute inset-x-0 top-0 z-10 p-4">
@@ -117,7 +122,7 @@ export function ComingSoon() {
                       Why gel?
                     </button>
                   </TooltipTrigger>
-                  <TooltipContent className="max-w-64 rounded-none bg-cream text-emerald-deep">
+                  <TooltipContent className="max-w-64 rounded-none bg-[#f2ead5] text-[#0c1d1a]">
                     Without alcohol the scent sits closer to skin and evaporates slower, so it lasts longer and is gentle enough for daily wear.
                   </TooltipContent>
                 </Tooltip>

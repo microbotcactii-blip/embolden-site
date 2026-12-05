@@ -38,7 +38,7 @@ export function NotesHover({
             {children}
             <div
                 aria-hidden={!focusable}
-                className={cn("pointer-events-none absolute inset-x-3 bottom-3 z-10 translate-y-1.5 rounded-card bg-ivory p-4 opacity-0 shadow-[0_18px_40px_-20px_rgba(15,59,44,0.35)] transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/notes:duration-200 group-focus-within/notes:duration-200 group-focus-within/notes:translate-y-0 group-focus-within/notes:opacity-100 group-hover/notes:translate-y-0 group-hover/notes:opacity-100 motion-reduce:translate-y-0", wholeCard && "group-hover:translate-y-0 group-hover:opacity-100 group-hover:duration-200 group-focus-within:translate-y-0 group-focus-within:opacity-100")}
+                className={cn("pointer-events-none absolute inset-x-3 bottom-3 z-10 translate-y-1.5 rounded-card bg-paper p-4 opacity-0 shadow-[0_18px_40px_-20px_rgba(15,59,44,0.35)] transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/notes:duration-200 group-focus-within/notes:duration-200 group-focus-within/notes:translate-y-0 group-focus-within/notes:opacity-100 group-hover/notes:translate-y-0 group-hover/notes:opacity-100 motion-reduce:translate-y-0", wholeCard && "group-hover:translate-y-0 group-hover:opacity-100 group-hover:duration-200 group-focus-within:translate-y-0 group-focus-within:opacity-100")}
             >
                 <p className="text-xs text-muted-foreground">{label ? `${title} · ${label}` : title}</p>
                 <dl className="mt-2 flex flex-col gap-1.5 text-left">

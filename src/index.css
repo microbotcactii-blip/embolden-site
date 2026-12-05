@@ -12,6 +12,15 @@
     --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
     /* Embolden brand palette */
+    /* role tokens: switch between light and dark themes */
+    --color-paper: var(--role-paper);
+    --color-sand: var(--role-sand);
+    --color-heading: var(--role-heading);
+    --color-action: var(--role-action);
+    --color-action-fg: var(--role-action-fg);
+    --color-tile: var(--role-tile);
+    --color-ok: var(--role-ok);
+    --color-no: var(--role-no);
     --color-emerald: var(--brand-emerald);
     --color-emerald-deep: var(--brand-emerald-deep);
     --color-gold: var(--brand-gold);
@@ -76,6 +85,15 @@
     --brand-cream: #fbf6e7;
     --brand-ivory: #fffdf7;
 
+    --role-paper: var(--brand-ivory);
+    --role-sand: var(--brand-cream);
+    --role-heading: var(--brand-emerald);
+    --role-action: var(--brand-emerald);
+    --role-action-fg: var(--brand-cream);
+    --role-tile: var(--brand-emerald);
+    --role-ok: #1f7a35;
+    --role-no: #b42318;
+
     --background: var(--brand-ivory);
     --foreground: #1d1a14;
     --card: var(--brand-cream);
@@ -111,22 +129,38 @@
 }
 
 .dark {
-    --background: var(--brand-emerald-deep);
-    --foreground: #f4ecd6;
-    --card: #0d3225;
-    --card-foreground: #f4ecd6;
-    --popover: #0d3225;
-    --popover-foreground: #f4ecd6;
+    color-scheme: dark;
+    /* Embolden night palette: emerald gift-box lacquer, gold foil, cream type */
+    --brand-emerald-deep: #0c1d1a;
+    --brand-cream: #f2ead5;
+    --brand-gold-ink: #d4b878;
+    --brand-ivory: #10251f;
+
+    --role-paper: #10251f;
+    --role-sand: #142d28;
+    --role-heading: #f2ead5;
+    --role-action: var(--brand-gold);
+    --role-action-fg: #0c1d1a;
+    --role-tile: #1f423c;
+    --role-ok: #6fd08a;
+    --role-no: #f08a80;
+
+    --background: #10251f;
+    --foreground: #f2ead5;
+    --card: #1b3a34;
+    --card-foreground: #f2ead5;
+    --popover: #10251f;
+    --popover-foreground: #f2ead5;
     --primary: var(--brand-gold);
-    --primary-foreground: var(--brand-emerald-deep);
-    --secondary: #134434;
-    --secondary-foreground: #f4ecd6;
-    --muted: #123d2f;
-    --muted-foreground: #c9bf9f;
-    --accent: #134434;
+    --primary-foreground: #0c1d1a;
+    --secondary: #1f423c;
+    --secondary-foreground: #f2ead5;
+    --muted: #18332d;
+    --muted-foreground: #a8b9b2;
+    --accent: #1f423c;
     --accent-foreground: var(--brand-gold-soft);
     --destructive: #f97066;
-    --border: rgb(198 166 100 / 22%);
+    --border: rgb(242 234 213 / 10%);
     --input: rgb(198 166 100 / 30%);
     --ring: var(--brand-gold);
 }
@@ -146,6 +180,7 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   ::selection { background: var(--brand-gold-soft); color: var(--brand-emerald-deep); }
+  html { transition: background-color 0.3s ease; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
 }
