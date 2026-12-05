@@ -8,9 +8,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+    /* Type roles: values live in :root (--type-*) so the type lab can swap them at runtime */
+    --font-heading: var(--type-display);
+    --font-sans: var(--type-body);
+    --font-serif: var(--type-accent);
     /* Embolden brand palette */
     /* role tokens: switch between light and dark themes */
     --color-paper: var(--role-paper);
@@ -73,6 +74,17 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ── Type design system ───────────────────────────────────────────────
+   display: headlines (h1–h3)   body: UI and running text   accent: serif quotes & notes */
+:root {
+    --type-body: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+    --type-display: var(--type-body);
+    --type-accent: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+    --type-display-weight: 600;
+    --type-display-tracking: -0.01em;
+    --type-body-scale: 1;
 }
 
 :root {
@@ -181,20 +193,27 @@
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   ::selection { background: var(--brand-gold-soft); color: var(--brand-emerald-deep); }
   html { transition: background-color 0.3s ease; }
-  h1, h2, h3 { text-wrap: balance; }
+  h1, h2, h3 { text-wrap: balance; font-family: var(--type-display); }
+  [data-slot="dialog-title"] { font-family: var(--type-display); }
+  html { font-size: calc(100% * var(--type-body-scale)); }
+  /* Only while the type lab overrides weight/tracking */
+  html.type-lab-custom :is(h1, h2, h3):not(.font-serif) {
+    font-weight: var(--type-display-weight) !important;
+    letter-spacing: var(--type-display-tracking) !important;
+  }
   p { text-wrap: pretty; }
 }
 
-@utility font-serif { font-family: var(--font-serif); }
+@utility font-serif { font-family: var(--type-accent); }
 @utility eyebrow {
-  font-family: var(--font-sans);
+  font-family: var(--type-body);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 @utility wordmark {
-  font-family: var(--font-sans);
+  font-family: var(--type-body);
   font-weight: 300;
   letter-spacing: 0.34em;
 }

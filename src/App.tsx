@@ -10,6 +10,7 @@ import ProductOverviewBlock from "@/components/shadcn-space/radix/blocks/product
 import Faq from "@/components/shadcn-space/radix/blocks/faq-01/faq"
 import Newsletter from "@/components/shadcn-space/radix/blocks/newsletter-01/newsletter"
 import Footer from "@/components/shadcn-space/radix/blocks/footer-12/footer"
+import { TypeLab } from "@/lab/type-lab"
 
 export default function App() {
   return (
@@ -33,6 +34,8 @@ export default function App() {
         <Newsletter />
       </main>
       <Footer />
+      {/* font-lab branch only: live font testing panel */}
+      <TypeLab />
     </TooltipProvider>
   )
 }
