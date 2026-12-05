@@ -8,31 +8,31 @@ import { cn } from "@/lib/utils";
 
 type Gallery = ProductOverviewData["images"];
 
-/** Spotlight imagery per fragrance. Studio shots fill the tile (`cover`); cut-outs sit on the accent glow. */
+/** Spotlight imagery per fragrance. Main bottles are cut-outs normalised to the same height, so they read at the same size. */
 const galleries: Record<string, Gallery> = {
     elysian: {
-        main: { src: "img/elysian-50-studio.webp", bg: "#fefefe", alt: "Elysian eau de parfum, 50 ml bottle with gold knurled cap", label: "50 ml", cover: true },
+        main: { src: "img/elysian-50-cut.webp", alt: "Elysian eau de parfum, 50 ml bottle with gold knurled cap", label: "50 ml" },
         details: [
             { src: "img/elysian-box.webp", alt: "Elysian 100 ml presentation box in amber and burgundy", label: "100 ml box" },
             { src: "img/elysian-20ml.webp", alt: "Elysian 20 ml bottle", label: "20 ml" },
         ],
     },
     aplomb: {
-        main: { src: "img/aplomb-50-studio.webp", bg: "#eaeaea", alt: "Aplomb eau de parfum, 50 ml teal bottle with gold knurled cap", label: "50 ml", cover: true },
+        main: { src: "img/aplomb-50-cut.webp", alt: "Aplomb eau de parfum, 50 ml teal bottle with gold knurled cap", label: "50 ml" },
         details: [
             { src: "img/aplomb-box.webp", alt: "Aplomb 100 ml presentation box in teal with gold line art", label: "100 ml box" },
             { src: "img/aplomb-20ml.webp", alt: "Aplomb 20 ml bottle", label: "20 ml" },
         ],
     },
     "fuchsia-shine": {
-        main: { src: "img/fuchsia-100-studio.webp", bg: "#f1f1f1", alt: "Fuchsia Shine eau de parfum, 100 ml magenta bottle with gold knurled cap", label: "100 ml", cover: true },
+        main: { src: "img/fuchsia-100-cut.webp", alt: "Fuchsia Shine eau de parfum, 100 ml magenta bottle with gold knurled cap", label: "100 ml" },
         details: [
             { src: "img/fuchsia-box.webp", alt: "Fuchsia Shine 100 ml presentation box in magenta", label: "100 ml box" },
             { src: "img/fuchsia-20ml.webp", alt: "Fuchsia Shine 20 ml bottle", label: "20 ml" },
         ],
     },
     awesm: {
-        main: { src: "img/awesm-50-studio.webp", bg: "#fdfdfd", alt: "Awesm eau de parfum, 50 ml smoked brown bottle with gold knurled cap", label: "50 ml", cover: true },
+        main: { src: "img/awesm-50-cut.webp", alt: "Awesm eau de parfum, 50 ml smoked brown bottle with gold knurled cap", label: "50 ml" },
         details: [
             { src: "img/awesm-box.webp", alt: "Awesm 100 ml presentation box in black with gold line art", label: "100 ml box" },
             { src: "img/awesm-20ml.webp", alt: "Awesm 20 ml bottle", label: "20 ml" },

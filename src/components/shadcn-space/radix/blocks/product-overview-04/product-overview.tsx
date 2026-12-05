@@ -60,13 +60,13 @@ export default function ProductOverview({ product, switcher }: ProductOverviewPr
                                 accent={accent}
                                 title={title}
                                 label={images.main.label}
-                                className={cn("flex flex-1 items-center justify-center overflow-hidden rounded-card", !images.main.cover && "p-10")}
+                                className={cn("flex flex-1 items-center justify-center overflow-hidden rounded-card [container-type:size]", !images.main.cover && "p-10")}
                                 style={images.main.cover ? { backgroundColor: images.main.bg } : { background: `radial-gradient(70% 60% at 50% 65%, ${accent}38 0%, ${accent}10 55%, transparent 85%), var(--card)` }}
                             >
                                 {images.main.cover ? (
                                     <img src={images.main.src} alt={images.main.alt} className="absolute inset-0 size-full object-contain" />
                                 ) : (
-                                    <img src={images.main.src} alt={images.main.alt} className="max-h-full w-auto object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.18)]" />
+                                    <img src={images.main.src} alt={images.main.alt} className="h-[min(88cqh,125cqw)] w-auto max-w-none object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.18)]" />
                                 )}
                             </NotesHover>
                             {images.details.length > 0 && (
