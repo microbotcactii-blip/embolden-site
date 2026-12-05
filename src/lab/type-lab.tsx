@@ -52,7 +52,7 @@ function FontSelect({ label, value, onChange, hint }: { label: string; value: st
         <SelectTrigger className="h-10 w-full rounded-[3px] bg-paper" style={{ fontFamily: fontByName(value).stack }}>
           <SelectValue />
         </SelectTrigger>
-        <SelectContent className="max-h-80 rounded-[3px]">
+        <SelectContent position="popper" sideOffset={4} className="z-[90] max-h-80 w-(--radix-select-trigger-width) rounded-[3px]">
           {CATEGORIES.map((c) => (
             <SelectGroup key={c}>
               <SelectLabel className="text-[0.68rem] tracking-[0.06em] uppercase">{c}</SelectLabel>
@@ -137,7 +137,7 @@ export function TypeLab() {
               <SelectTrigger className="h-10 w-full rounded-[3px] bg-paper">
                 <SelectValue placeholder="Custom" />
               </SelectTrigger>
-              <SelectContent className="rounded-[3px]">
+              <SelectContent position="popper" sideOffset={4} className="z-[90] w-(--radix-select-trigger-width) rounded-[3px]">
                 {PAIRINGS.map((p) => (
                   <SelectItem key={p.name} value={p.name} style={{ fontFamily: fontByName(p.settings.display).stack }} className="text-[15px]">
                     {p.name}
