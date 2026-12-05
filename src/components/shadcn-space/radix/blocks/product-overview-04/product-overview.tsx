@@ -11,7 +11,7 @@ import { toast } from "@/components/ui/toast";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { NotesHover, type Notes } from "@/components/brand/notes-hover";
 
-type GalleryImage = { src: string; alt: string; label?: string };
+type GalleryImage = { src: string; alt: string; label?: string; cover?: boolean; bg?: string };
 
 export interface ProductOverviewData {
     brand: string;
@@ -38,9 +38,11 @@ export interface ProductOverviewData {
 
 export interface ProductOverviewProps {
     product: ProductOverviewData;
+    /** Optional control rendered above the gallery (e.g. a fragrance switcher). */
+    switcher?: React.ReactNode;
 }
 
-export default function ProductOverview({ product }: ProductOverviewProps) {
+export default function ProductOverview({ product, switcher }: ProductOverviewProps) {
     const { brand, title, kicker, description, accent, sizes, notes, images, accordionInfo, orderHref } = product;
     const [selectedSize, setSelectedSize] = React.useState(sizes.find((s) => !s.outOfStock) || sizes[0]);
     const [isLiked, setIsLiked] = React.useState(false);
@@ -48,6 +50,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
     return (
         <section id="spotlight" aria-labelledby="spotlight-title" className="w-full scroll-mt-16 bg-paper">
             <div className="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:px-8 lg:pt-20 lg:pb-10">
+                {switcher}
                 <div className="grid grid-cols-1 items-start justify-center gap-10 lg:grid-cols-12">
                     {/* Image Gallery */}
                     <div className="lg:col-span-7">
@@ -57,25 +60,31 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
                                 accent={accent}
                                 title={title}
                                 label={images.main.label}
-                                className="flex flex-1 items-center justify-center overflow-hidden rounded-card p-10"
-                                style={{ background: `radial-gradient(70% 60% at 50% 65%, ${accent}38 0%, ${accent}10 55%, transparent 85%), var(--card)` }}
+                                className={cn("flex flex-1 items-center justify-center overflow-hidden rounded-card", !images.main.cover && "p-10")}
+                                style={images.main.cover ? { backgroundColor: images.main.bg } : { background: `radial-gradient(70% 60% at 50% 65%, ${accent}38 0%, ${accent}10 55%, transparent 85%), var(--card)` }}
                             >
-                                <img src={images.main.src} alt={images.main.alt} className="max-h-full w-auto object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.18)]" />
+                                {images.main.cover ? (
+                                    <img src={images.main.src} alt={images.main.alt} className="absolute inset-0 size-full object-contain" />
+                                ) : (
+                                    <img src={images.main.src} alt={images.main.alt} className="max-h-full w-auto object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.18)]" />
+                                )}
                             </NotesHover>
-                            <div className="flex w-[240px] flex-col gap-4">
-                                {images.details.slice(0, 2).map((img) => (
-                                    <NotesHover key={img.src} notes={notes} accent={accent} title={title} label={img.label} className="flex flex-1 items-center justify-center overflow-hidden rounded-card bg-sand p-4">
-                                        <img src={img.src} alt={img.alt} loading="lazy" className="max-h-full w-auto object-contain" />
-                                    </NotesHover>
-                                ))}
-                            </div>
+                            {images.details.length > 0 && (
+                                <div className="flex w-[240px] flex-col gap-4">
+                                    {images.details.slice(0, 2).map((img) => (
+                                        <NotesHover key={img.src} notes={notes} accent={accent} title={title} label={img.label} className="flex flex-1 items-center justify-center overflow-hidden rounded-card bg-sand p-4">
+                                            <img src={img.src} alt={img.alt} loading="lazy" className="max-h-full w-auto object-contain" />
+                                        </NotesHover>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
                         {/* Mobile: unified slider */}
                         <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:hidden [scrollbar-width:none]">
                             {[images.main, ...images.details].map((img) => (
-                                <div key={img.src} className="flex aspect-[3/4] w-[78vw] max-w-[340px] shrink-0 rounded-card snap-center items-center justify-center bg-sand p-6">
-                                    <img src={img.src} alt={img.alt} className="max-h-full w-auto object-contain" />
+                                <div key={img.src} style={img.cover ? { backgroundColor: img.bg } : undefined} className={cn("relative flex aspect-[3/4] w-[78vw] max-w-[340px] shrink-0 snap-center items-center justify-center overflow-hidden rounded-card bg-sand", !img.cover && "p-6")}>
+                                    <img src={img.src} alt={img.alt} className={img.cover ? "absolute inset-0 size-full object-contain" : "max-h-full w-auto object-contain"} />
                                 </div>
                             ))}
                         </div>
