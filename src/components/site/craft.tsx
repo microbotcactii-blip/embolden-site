@@ -156,7 +156,7 @@ export function Craft() {
                             loading="lazy"
                             width={76}
                             height={76}
-                            className="pointer-events-none absolute bottom-full left-1/2 z-10 size-[76px] -translate-x-1/2 translate-y-1 scale-95 rounded-full bg-white object-cover opacity-0 shadow-[0_6px_16px_-6px_rgba(15,59,44,0.5)] ring-1 ring-gold/50 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/ing:translate-y-0 group-hover/ing:scale-100 group-hover/ing:opacity-100"
+                            className="pointer-events-none absolute bottom-full left-1/2 z-10 size-[76px] max-w-none -translate-x-1/2 translate-y-1 scale-95 rounded-full bg-white object-cover opacity-0 shadow-[0_6px_16px_-6px_rgba(15,59,44,0.5)] ring-1 ring-gold/50 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/ing:translate-y-0 group-hover/ing:scale-100 group-hover/ing:opacity-100"
                           />
                         )}
                       </span>
