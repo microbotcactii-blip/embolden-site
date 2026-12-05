@@ -51,7 +51,7 @@ const ingredientImages: Record<string, string> = {
 
 export function Craft() {
   return (
-    <section id="craft" aria-labelledby="craft-title" className="scroll-mt-16 bg-ivory py-16 lg:py-20">
+    <section id="craft" aria-labelledby="craft-title" className="scroll-mt-16 bg-ivory pt-8 pb-16 lg:pt-10 lg:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           align="left"

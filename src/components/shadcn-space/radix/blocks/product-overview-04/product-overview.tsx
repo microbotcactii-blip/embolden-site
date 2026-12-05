@@ -47,7 +47,7 @@ export default function ProductOverview({ product }: ProductOverviewProps) {
 
     return (
         <section id="spotlight" aria-labelledby="spotlight-title" className="w-full scroll-mt-16 bg-ivory">
-            <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+            <div className="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:px-8 lg:pt-20 lg:pb-10">
                 <div className="grid grid-cols-1 items-start justify-center gap-10 lg:grid-cols-12">
                     {/* Image Gallery */}
                     <div className="lg:col-span-7">
